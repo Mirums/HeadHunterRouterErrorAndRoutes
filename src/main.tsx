@@ -6,7 +6,7 @@ import '@mantine/core/styles.css'
 import {createTheme, MantineProvider} from "@mantine/core";
 import {Provider} from "react-redux";
 import {store} from "./store/store.ts";
-import {BrowserRouter, HashRouter, Navigate, Route, Routes} from "react-router-dom";
+import { HashRouter, Navigate, Route, Routes} from "react-router-dom";
 import {Body} from './components/Body/Body.tsx'
 import {CurrentVacancy} from "./components/CurrentVacancy/CurrentVacancy.tsx";
 import {ErrorRoute} from "./components/ErrorRoute/ErrorRoute.tsx";
@@ -52,8 +52,8 @@ createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <MantineProvider theme={theme}>
             <Provider store={store}>
-                {/*<HashRouter>*/}
-                <BrowserRouter>
+                <HashRouter>
+                {/*<BrowserRouter>*/}
                     <Routes>
                         <Route path={'/'} element={<App/>}>
                             <Route index element={<Navigate to={'vacancies'} replace/>}/>
@@ -65,8 +65,8 @@ createRoot(document.getElementById('root')!).render(
                             <Route path={'*'} element={<ErrorRoute/>}/>
                         </Route>
                     </Routes>
-                </BrowserRouter>
-                {/*</HashRouter>*/}
+                {/*</BrowserRouter>*/}
+                </HashRouter>
             </Provider>
         </MantineProvider>
     </StrictMode>,

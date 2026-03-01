@@ -8,7 +8,7 @@ import {useEffect} from "react";
 import {PaginationBody} from "./PagintationBody/PaginationBody.tsx";
 import {VacanciesLoader} from "./VacanciesLoader/VacanciesLoader.tsx";
 import {fetchVacancies} from "../../store/vacancies/vacancies.thunk.ts";
-import {SkibidiComponentDelete} from "../SkibidiComponentDelete.tsx";
+import {TabsMoscowAndPetersburg} from "../TabsMoscowAndPetersburg.tsx";
 import {Outlet} from "react-router-dom";
 
 export function Body() {
@@ -33,7 +33,7 @@ export function Body() {
             </Stack>
 
             <Stack>
-                <SkibidiComponentDelete/>
+                <TabsMoscowAndPetersburg/>
                 <VacanciesLoader isLoading={loading}/>
                 <Outlet/>
             </Stack>

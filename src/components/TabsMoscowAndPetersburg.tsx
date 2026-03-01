@@ -2,7 +2,7 @@ import {Tabs} from "@mantine/core";
 import { useLocation, useNavigate} from "react-router-dom";
 import {useEffect} from "react";
 
-export function SkibidiComponentDelete() {
+export function TabsMoscowAndPetersburg() {
     const location = useLocation();
     const navigate = useNavigate()
     const activeTab = location.pathname.split('/').pop();
