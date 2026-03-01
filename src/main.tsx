@@ -6,9 +6,12 @@ import '@mantine/core/styles.css'
 import {createTheme, MantineProvider} from "@mantine/core";
 import {Provider} from "react-redux";
 import {store} from "./store/store.ts";
-import { HashRouter, Navigate, Route, Routes} from "react-router-dom";
+import {BrowserRouter, HashRouter, Navigate, Route, Routes} from "react-router-dom";
 import {Body} from './components/Body/Body.tsx'
 import {CurrentVacancy} from "./components/CurrentVacancy/CurrentVacancy.tsx";
+import {ErrorRoute} from "./components/ErrorRoute/ErrorRoute.tsx";
+import {MoscowVacanciesPage} from "./components/PagesTabs/MoscowVacanciesPage.tsx";
+import {PetersburgVacanciesPage} from "./components/PagesTabs/PetersburgVacanciesPage.tsx";
 
 const theme = createTheme({
     primaryColor: 'indigoCustom',
@@ -49,15 +52,21 @@ createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <MantineProvider theme={theme}>
             <Provider store={store}>
-                <HashRouter>
-                        <Routes>
-                            <Route path={'/'} element={<App/>}>
-                                <Route index element={<Navigate to={'vacancies'} replace/>}/>
-                                <Route path={'vacancies'} element={<Body/>}/>
-                                <Route path={'vacancies/:id'} element={<CurrentVacancy/>}/>
+                {/*<HashRouter>*/}
+                <BrowserRouter>
+                    <Routes>
+                        <Route path={'/'} element={<App/>}>
+                            <Route index element={<Navigate to={'vacancies'} replace/>}/>
+                            <Route path={'vacancies'} element={<Body/>}>
+                                <Route path={'moscow'} element={<MoscowVacanciesPage/>}/>
+                                <Route path={'petersburg'} element={<PetersburgVacanciesPage/>}/>
                             </Route>
-                        </Routes>
-                </HashRouter>
+                            <Route path={'vacancies/:id'} element={<CurrentVacancy/>}/>
+                            <Route path={'*'} element={<ErrorRoute/>}/>
+                        </Route>
+                    </Routes>
+                </BrowserRouter>
+                {/*</HashRouter>*/}
             </Provider>
         </MantineProvider>
     </StrictMode>,
